@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS custom properties ────────────────────────────────────────────────
+   Defining colors as CSS vars allows runtime theming and makes the
+   Tailwind config's color keys concrete at the browser level.
+   ─────────────────────────────────────────────────────────────────────── */
+:root {
+  --background: #0a0a0f;
+  --background-secondary: #0f0f1a;
+  --background-elevated: #13131f;
+  --border: #1e1e2e;
+  --border-subtle: #16161f;
+  --accent: #6d5acd;
+  --accent-hover: #7c6bd6;
+  --foreground: #e8e8f0;
+  --foreground-secondary: #a0a0b8;
+  --foreground-tertiary: #6b6b80;
+  --muted: #8b8b9e;
+}
+
+/* ─── Base resets ──────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Force dark mode at the document level */
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    min-height: 100dvh;
+  }
+
+  /* Remove default focus ring, we add our own via focus-visible */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/70 ring-offset-1 ring-offset-background;
+  }
+
+  /* Typography scale */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+
+  a {
+    @apply text-foreground;
+  }
+}
+
+/* ─── Utility layer additions ──────────────────────────────────────────── */
+@layer utilities {
+  /* Gradient text helper */
+  .text-gradient-debate {
+    @apply bg-gradient-to-r from-debate-sideA via-accent to-debate-sideB bg-clip-text text-transparent;
+  }
+
+  /* Glassmorphism surface */
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-border/50;
+  }
+
+  /* Dotted grid background pattern */
+  .bg-grid {
+    background-image: radial-gradient(circle, #6d5acd22 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
